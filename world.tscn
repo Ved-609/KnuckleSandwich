@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c6e7t3k10pf6g"]
+
+[ext_resource type="PackedScene" uid="uid://bvs7b1m25a2oo" path="res://scenes/stage/stage.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://cyqp18gytr8bb" path="res://scenes/characters/player.tscn" id="2_fj7yv"]
+
+[node name="World" type="Node2D" unique_id=1059212817]
+
+[node name="Stage" parent="." unique_id=1222120567 instance=ExtResource("1_f3sb7")]
+
+[node name="Player" parent="Stage" unique_id=1785418516 instance=ExtResource("2_fj7yv")]
+position = Vector2(36, 38)
+speed = 35.0

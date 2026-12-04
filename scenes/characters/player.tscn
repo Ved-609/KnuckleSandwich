@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cyqp18gytr8bb"]
+
+[ext_resource type="PackedScene" uid="uid://baa73t5rpvmi5" path="res://scenes/characters/character.tscn" id="1_rp718"]
+[ext_resource type="Texture2D" uid="uid://b36h3grphkp86" path="res://assets/art/characters/player.png" id="2_yewv4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_76oj4"]
+radius = 2.0
+height = 12.0
+
+[node name="Player" unique_id=1785418516 instance=ExtResource("1_rp718")]
+
+[node name="character sprite" parent="." index="1" unique_id=1089815118]
+texture = ExtResource("2_yewv4")
+centered = false
+offset = Vector2(-24, -48)
+hframes = 10
+vframes = 10
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1155477341]
+position = Vector2(0, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_76oj4")
