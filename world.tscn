@@ -1,12 +1,37 @@
 [gd_scene format=3 uid="uid://c6e7t3k10pf6g"]
 
 [ext_resource type="PackedScene" uid="uid://bvs7b1m25a2oo" path="res://scenes/stage/stage.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://brl5rkcsmbraa" path="res://world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cyqp18gytr8bb" path="res://scenes/characters/player.tscn" id="2_fj7yv"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
+size = Vector2(6, 64)
+
 [node name="World" type="Node2D" unique_id=1059212817]
+script = ExtResource("1_tlwt5")
 
 [node name="Stage" parent="." unique_id=1222120567 instance=ExtResource("1_f3sb7")]
 
-[node name="Player" parent="Stage" unique_id=1785418516 instance=ExtResource("2_fj7yv")]
-position = Vector2(36, 38)
+[node name="Player" parent="." unique_id=1785418516 instance=ExtResource("2_fj7yv")]
+position = Vector2(25, 43)
+collision_layer = 1
+collision_mask = 1
 speed = 35.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=63000321]
+position = Vector2(50, 32)
+
+[node name="InvisibleWalls" type="Node2D" parent="Camera" unique_id=556570731]
+position = Vector2(-50, -32)
+
+[node name="LeftWall" type="StaticBody2D" parent="Camera/InvisibleWalls" unique_id=2125621178]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/InvisibleWalls/LeftWall" unique_id=1564695683]
+shape = SubResource("RectangleShape2D_tlwt5")
+
+[node name="RightWall" type="StaticBody2D" parent="Camera/InvisibleWalls" unique_id=1222185045]
+position = Vector2(100, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/InvisibleWalls/RightWall" unique_id=834757426]
+shape = SubResource("RectangleShape2D_tlwt5")

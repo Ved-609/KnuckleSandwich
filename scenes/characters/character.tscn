@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bq2f3a2ktgwlv" path="res://assets/art/characters/shadow.png" id="1_x31xa"]
 
 [node name="Character" type="CharacterBody2D" unique_id=1785418516]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_1bdar")
 speed = 5.0
 
