@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bvs7b1m25a2oo" path="res://scenes/stage/stage.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://brl5rkcsmbraa" path="res://world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cyqp18gytr8bb" path="res://scenes/characters/player.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://cltd1nug6knht" path="res://scenes/props/barrel.tscn" id="4_aqk2v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
 size = Vector2(6, 64)
@@ -11,12 +12,6 @@ size = Vector2(6, 64)
 script = ExtResource("1_tlwt5")
 
 [node name="Stage" parent="." unique_id=1222120567 instance=ExtResource("1_f3sb7")]
-
-[node name="Player" parent="." unique_id=1785418516 instance=ExtResource("2_fj7yv")]
-position = Vector2(25, 43)
-collision_layer = 1
-collision_mask = 1
-speed = 35.0
 
 [node name="Camera" type="Camera2D" parent="." unique_id=63000321]
 position = Vector2(50, 32)
@@ -35,3 +30,26 @@ position = Vector2(100, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/InvisibleWalls/RightWall" unique_id=834757426]
 shape = SubResource("RectangleShape2D_tlwt5")
+
+[node name="ActorsContainer" type="Node2D" parent="." unique_id=1964294984]
+y_sort_enabled = true
+
+[node name="Player" parent="ActorsContainer" unique_id=1785418516 instance=ExtResource("2_fj7yv")]
+position = Vector2(29, 45)
+speed = 35.0
+
+[node name="Barrel" parent="ActorsContainer" unique_id=856578762 instance=ExtResource("4_aqk2v")]
+y_sort_enabled = true
+position = Vector2(68, 44)
+
+[node name="Barrel2" parent="ActorsContainer" unique_id=2122613684 instance=ExtResource("4_aqk2v")]
+y_sort_enabled = true
+position = Vector2(153, 43)
+
+[node name="Barrel3" parent="ActorsContainer" unique_id=710186200 instance=ExtResource("4_aqk2v")]
+y_sort_enabled = true
+position = Vector2(86, 61)
+
+[node name="Barrel4" parent="ActorsContainer" unique_id=1988983026 instance=ExtResource("4_aqk2v")]
+y_sort_enabled = true
+position = Vector2(108, 45)

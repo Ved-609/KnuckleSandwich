@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cltd1nug6knht"]
+
+[ext_resource type="Script" uid="uid://g464e8h5i5im" path="res://scenes/props/barrel.gd" id="1_nhfpi"]
+[ext_resource type="PackedScene" uid="uid://bgm0dskpeunp1" path="res://scenes/colliders/damage_receiver.tscn" id="2_mvosc"]
+[ext_resource type="Texture2D" uid="uid://656reta57dnw" path="res://assets/art/props/barrel_proper_spritesheet_6x2.png" id="2_nhfpi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bd16f"]
+radius = 3.0
+height = 12.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mvosc"]
+size = Vector2(10, 10)
+
+[sub_resource type="Animation" id="Animation_ikkq8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_nhfpi"]
+resource_name = "destroy"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 6, 7, 8, 9]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ikkq8"]
+_data = {
+&"RESET": SubResource("Animation_ikkq8"),
+&"destroy": SubResource("Animation_nhfpi")
+}
+
+[node name="Barrel" type="StaticBody2D" unique_id=856578762]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_nhfpi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2121073404]
+position = Vector2(-5, -1)
+texture = ExtResource("2_nhfpi")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 6
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1544582141]
+position = Vector2(0, -4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bd16f")
+
+[node name="DamageReceiver" parent="." unique_id=1933326952 instance=ExtResource("2_mvosc")]
+collision_layer = 64
+
+[node name="CollisionShape2D" parent="DamageReceiver" index="0" unique_id=1702423859]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_mvosc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=252517970]
+libraries/ = SubResource("AnimationLibrary_ikkq8")
+
+[editable path="DamageReceiver"]
