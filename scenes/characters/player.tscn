@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cyqp18gytr8bb"]
 
-[ext_resource type="PackedScene" uid="uid://baa73t5rpvmi5" path="res://scenes/characters/character.tscn" id="1_rp718"]
+[ext_resource type="Script" uid="uid://dwaf85afr1psm" path="res://scenes/characters/character.gd" id="1_dyp2m"]
+[ext_resource type="Texture2D" uid="uid://bq2f3a2ktgwlv" path="res://assets/art/characters/shadow.png" id="2_atpat"]
 [ext_resource type="Texture2D" uid="uid://bv61foj0am6yu" path="res://assets/art/characters/HeroKnight_clean_all_in_one.png" id="2_yewv4"]
+[ext_resource type="PackedScene" uid="uid://b25blk8gerq22" path="res://scenes/colliders/damage_emitter.tscn" id="4_kqtwu"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_76oj4"]
-radius = 2.0
-height = 12.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_footprint"]
+size = Vector2(12, 3)
 
 [sub_resource type="Animation" id="Animation_76oj4"]
 length = 0.001
@@ -52,6 +53,55 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_6eyoc"]
+resource_name = "jump"
+length = 0.1
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [52]
+}
+
+[sub_resource type="Animation" id="Animation_eojnx"]
+resource_name = "land"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [60, 62, 110, 0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"on_land_complete"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_atpat"]
 resource_name = "punch"
 length = 0.15
@@ -95,6 +145,54 @@ tracks/2/keys = {
 "values": [true, false]
 }
 
+[sub_resource type="Animation" id="Animation_kqtwu"]
+resource_name = "takeoff"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [50, 51]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"on_takeoff_complete"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_qgnko"]
+resource_name = "test jump"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [50, 51, 52, 60, 62, 110, 0]
+}
+
 [sub_resource type="Animation" id="Animation_dyp2m"]
 resource_name = "walk"
 length = 0.8
@@ -117,43 +215,56 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_76oj4"),
 &"idle": SubResource("Animation_yewv4"),
+&"jump": SubResource("Animation_6eyoc"),
+&"land": SubResource("Animation_eojnx"),
 &"punch": SubResource("Animation_atpat"),
+&"takeoff": SubResource("Animation_kqtwu"),
+&"test jump": SubResource("Animation_qgnko"),
 &"walk": SubResource("Animation_dyp2m")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yewv4"]
 size = Vector2(18, 8.5)
 
-[node name="Player" unique_id=1785418516 instance=ExtResource("1_rp718")]
+[node name="Player" type="CharacterBody2D" unique_id=1785418516]
 collision_layer = 2
 collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_dyp2m")
 damage = 4
+jump_intensity = 100.0
+speed = 5.0
 
-[node name="character sprite" parent="." index="1" unique_id=1089815118]
-position = Vector2(-11.817599, -1.8754487)
+[node name="shadow sprite" type="Sprite2D" parent="." unique_id=1395213403]
+position = Vector2(-1, 0)
+scale = Vector2(1.0714285, 1.5)
+texture = ExtResource("2_atpat")
+
+[node name="character sprite" type="Sprite2D" parent="." unique_id=1089815118]
+position = Vector2(-5, 0)
 scale = Vector2(0.49760002, 0.54426146)
 texture = ExtResource("2_yewv4")
 centered = false
-offset = Vector2(-24, -48)
+offset = Vector2(-39, -53)
 hframes = 10
 vframes = 14
 
-[node name="CollisionShape2D" parent="." index="2" unique_id=1155477341]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_76oj4")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1155477341]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_footprint")
 
-[node name="AnimationPlayer" parent="." index="3" unique_id=658744259]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=658744259]
 libraries/ = SubResource("AnimationLibrary_76oj4")
-autoplay = &"walk"
+autoplay = &"idle"
 
-[node name="DamageEmitter" parent="." index="4" unique_id=1421113330]
+[node name="DamageEmitter" parent="." unique_id=1421113330 instance=ExtResource("4_kqtwu")]
 position = Vector2(0, -13)
 collision_mask = 96
 monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" parent="DamageEmitter" index="0" unique_id=55006535]
-position = Vector2(14, 0)
+position = Vector2(13, -1)
 shape = SubResource("RectangleShape2D_yewv4")
 
 [editable path="DamageEmitter"]

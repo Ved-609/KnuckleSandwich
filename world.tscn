@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://brl5rkcsmbraa" path="res://world.gd" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cyqp18gytr8bb" path="res://scenes/characters/player.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://cltd1nug6knht" path="res://scenes/props/barrel.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://ks72m7cg8vvp" path="res://scenes/props/box.tscn" id="5_036b0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
 size = Vector2(6, 64)
@@ -35,21 +36,12 @@ shape = SubResource("RectangleShape2D_tlwt5")
 y_sort_enabled = true
 
 [node name="Player" parent="ActorsContainer" unique_id=1785418516 instance=ExtResource("2_fj7yv")]
-position = Vector2(29, 45)
+position = Vector2(26, 43)
 speed = 35.0
 
 [node name="Barrel" parent="ActorsContainer" unique_id=856578762 instance=ExtResource("4_aqk2v")]
 y_sort_enabled = true
-position = Vector2(68, 44)
+position = Vector2(75, 42)
 
-[node name="Barrel2" parent="ActorsContainer" unique_id=2122613684 instance=ExtResource("4_aqk2v")]
-y_sort_enabled = true
-position = Vector2(153, 43)
-
-[node name="Barrel3" parent="ActorsContainer" unique_id=710186200 instance=ExtResource("4_aqk2v")]
-y_sort_enabled = true
-position = Vector2(86, 61)
-
-[node name="Barrel4" parent="ActorsContainer" unique_id=1988983026 instance=ExtResource("4_aqk2v")]
-y_sort_enabled = true
-position = Vector2(108, 45)
+[node name="Box" parent="ActorsContainer" unique_id=1108145221 instance=ExtResource("5_036b0")]
+position = Vector2(121, 42)
