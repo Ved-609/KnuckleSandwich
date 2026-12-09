@@ -5,7 +5,7 @@ extends StaticBody2D
 func _ready() -> void:
 	damage_receiver.damage_received.connect(on_receive_damage.bind())
 	
-func on_receive_damage(damage: int) -> void:
+func on_receive_damage(damage: int, direction: Vector2) -> void:
 	print (damage)
 	$CollisionShape2D.set_deferred("disabled", true)
 	$DamageReceiver/CollisionShape2D.set_deferred("disabled", true)

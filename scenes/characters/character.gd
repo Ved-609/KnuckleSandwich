@@ -1,19 +1,22 @@
+class_name Character
 extends CharacterBody2D
 
 const GRAVITY := 600.0
 
 @export var damage : int
-@export var health : int
+@export var full_health : int
 @export var jump_intensity : float
+@export var knockback_intensity :float
 @export var speed : float
 
 @onready var animation_player := $AnimationPlayer
 @onready var character_sprite := $"character sprite"
 @onready var damage_emitter := $DamageEmitter
+@onready var damage_receiver : DamageReceiver = $DamageReceiver
 @onready var sprite_ground_position: Vector2 = character_sprite.position
 @onready var sprite_facing_scale: float = character_sprite.scale.x
 
-enum State {IDLE, WALK, ATTACK, TAKEOFF, JUMP, LAND}
+enum State {IDLE, WALK, ATTACK, TAKEOFF, JUMP, LAND, JUMPATTACK, DAMAGED, DEATH}
 
 var anim_map := {
 	State.IDLE: "idle",
@@ -22,13 +25,19 @@ var anim_map := {
 	State.TAKEOFF: "takeoff",
 	State.JUMP: "jump",
 	State.LAND: "land",
+	State.JUMPATTACK: "jumpattack",
+	State.DAMAGED: "damaged",
+	State.DEATH: "death",
 	}
+var current_health := 0
 var height := 0.0
 var height_speed := 0.0
 var state = State.IDLE
 
 func _ready() -> void:
 	damage_emitter.area_entered.connect(on_emit_damage.bind())
+	damage_receiver.damage_received.connect(on_receive_damage.bind())
+	current_health = full_health
 
 func _physics_process(delta: float) -> void:
 	handle_input()
@@ -44,25 +53,17 @@ func handle_movement():
 			state = State.IDLE
 		else:
 			state = State.WALK
-	else:
-		velocity = Vector2.ZERO
+
 
 func handle_input() -> void:
-	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = direction * speed
-	if can_move():
-		update_facing(direction.x)
-	if can_attack() and Input.is_action_just_pressed("Attack"):
-		state = State.ATTACK
-	if can_jump() and Input.is_action_just_pressed("Jump"):
-		state = State.TAKEOFF
-
+	pass
+	
 func handle_animations() -> void:
 	if animation_player.has_animation(anim_map[state]):
 		animation_player.play(anim_map[state])
 
 func handle_air_time(delta: float) -> void:
-	if state == State.JUMP:
+	if state == State.JUMP or state == State.JUMPATTACK:
 		height += height_speed * delta
 		if height < 0:
 			height = 0
@@ -87,6 +88,9 @@ func can_attack() -> bool:
 func can_jump() -> bool:
 	return state == State.IDLE or state == State.WALK
 
+func can_jumpattack() -> bool:
+	return state == State.JUMP
+
 func on_action_complete() -> void:
 	state = State.IDLE
 
@@ -97,7 +101,15 @@ func on_takeoff_complete() -> void:
 func on_land_complete() -> void:
 	state = State.IDLE
 
-func on_emit_damage(damage_receiver: DamageReceiver) -> void:
+func on_receive_damage(damage: int, direction: Vector2) -> void:
+	current_health = clamp(current_health - damage, 0, full_health)
+	if current_health <= 0:
+		queue_free()
+	else :
+			state = State.DAMAGED
+			velocity = direction * knockback_intensity
 
-	damage_receiver.damage_received.emit(damage)
+func on_emit_damage(damage_receiver: DamageReceiver) -> void:
+	var direction = (damage_receiver.global_position - global_position).normalized()
+	damage_receiver.damage_received.emit(damage, direction)
 	print(damage_receiver)

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cyqp18gytr8bb" path="res://scenes/characters/player.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://cltd1nug6knht" path="res://scenes/props/barrel.tscn" id="4_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://ks72m7cg8vvp" path="res://scenes/props/box.tscn" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://oyhiwcg3uncu" path="res://scenes/characters/nomad.tscn" id="6_dwbse"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
 size = Vector2(6, 64)
@@ -36,12 +37,16 @@ shape = SubResource("RectangleShape2D_tlwt5")
 y_sort_enabled = true
 
 [node name="Player" parent="ActorsContainer" unique_id=1785418516 instance=ExtResource("2_fj7yv")]
-position = Vector2(26, 43)
+position = Vector2(50, 42)
 speed = 35.0
 
 [node name="Barrel" parent="ActorsContainer" unique_id=856578762 instance=ExtResource("4_aqk2v")]
 y_sort_enabled = true
-position = Vector2(75, 42)
+position = Vector2(155, 44)
 
 [node name="Box" parent="ActorsContainer" unique_id=1108145221 instance=ExtResource("5_036b0")]
-position = Vector2(121, 42)
+position = Vector2(121, 45)
+
+[node name="nomad" parent="ActorsContainer" unique_id=1389822440 node_paths=PackedStringArray("player") instance=ExtResource("6_dwbse")]
+position = Vector2(177, 35)
+player = NodePath("../Player")

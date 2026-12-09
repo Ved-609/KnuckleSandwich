@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwaf85afr1psm" path="res://scenes/characters/character.gd" id="1_1bdar"]
 [ext_resource type="Texture2D" uid="uid://bq2f3a2ktgwlv" path="res://assets/art/characters/shadow.png" id="1_x31xa"]
 [ext_resource type="PackedScene" uid="uid://b25blk8gerq22" path="res://scenes/colliders/damage_emitter.tscn" id="3_e22cc"]
+[ext_resource type="PackedScene" uid="uid://bgm0dskpeunp1" path="res://scenes/colliders/damage_receiver.tscn" id="4_2qjml"]
 
 [node name="Character" type="CharacterBody2D" unique_id=1785418516]
 collision_layer = 0
@@ -23,4 +24,7 @@ offset = Vector2(-7, 0)
 
 [node name="DamageEmitter" parent="." unique_id=1421113330 instance=ExtResource("3_e22cc")]
 
+[node name="DamageReceiver" parent="." unique_id=1933326952 instance=ExtResource("4_2qjml")]
+
 [editable path="DamageEmitter"]
+[editable path="DamageReceiver"]

@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://oyhiwcg3uncu"]
+
+[ext_resource type="PackedScene" uid="uid://baa73t5rpvmi5" path="res://scenes/characters/character.tscn" id="1_hira2"]
+[ext_resource type="Script" uid="uid://ceetwbf1470ky" path="res://scenes/characters/nomad.gd" id="2_2ypk3"]
+[ext_resource type="Texture2D" uid="uid://cnepcd26pwolx" path="res://assets/art/characters/LightBandit.png" id="2_8me8x"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8me8x"]
+radius = 1.5
+height = 12.0
+
+[sub_resource type="Animation" id="Animation_8me8x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_o3ajb"]
+resource_name = "damaged"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [32, 33, 34]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"on_action_complete"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_t07yj"]
+resource_name = "death"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [34, 35, 36]
+}
+
+[sub_resource type="Animation" id="Animation_hira2"]
+resource_name = "idle"
+length = 0.39999999999999997
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_2ypk3"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("character sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8me8x"]
+_data = {
+&"RESET": SubResource("Animation_8me8x"),
+&"damaged": SubResource("Animation_o3ajb"),
+&"death": SubResource("Animation_t07yj"),
+&"idle": SubResource("Animation_hira2"),
+&"walk": SubResource("Animation_2ypk3")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8me8x"]
+size = Vector2(11.25, 6.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ypk3"]
+size = Vector2(3, 17)
+
+[node name="nomad" unique_id=1785418516 instance=ExtResource("1_hira2")]
+collision_layer = 4
+collision_mask = 14
+script = ExtResource("2_2ypk3")
+damage = 10
+full_health = 70
+jump_intensity = null
+knockback_intensity = 20.0
+speed = 25.0
+
+[node name="character sprite" parent="." index="1" unique_id=1089815118]
+position = Vector2(0, -10.999999)
+scale = Vector2(0.5208333, 0.5208333)
+texture = ExtResource("2_8me8x")
+hframes = 8
+vframes = 5
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1155477341]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8me8x")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=658744259]
+libraries/ = SubResource("AnimationLibrary_8me8x")
+
+[node name="CollisionShape2D" parent="DamageEmitter" parent_id_path=PackedInt32Array(1421113330) index="0" unique_id=55006535]
+position = Vector2(8, -10)
+shape = SubResource("RectangleShape2D_8me8x")
+
+[node name="DamageReceiver" parent="." index="5" unique_id=1933326952]
+collision_layer = 32
+
+[node name="CollisionShape2D" parent="DamageReceiver" index="0" unique_id=1702423859]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_2ypk3")
+debug_color = Color(0.7106854, 0.4861167, 0.0027322865, 0.41960785)
+
+[editable path="DamageEmitter"]
+[editable path="DamageReceiver"]
